@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Store - Catálogo</title>
+</head>
+
+<body>
+    <header>
+        <h1>Food Store</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Mis Pedidos</a></li>
+                <li><a href="#">Carrito</a></li>
+                <li><a href="admin.html">Panel Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside>
+        <h2>Categorías</h2>
+        <ul>
+            <li><a href="#">Todas</a></li>
+            <li><a href="#">Hamburguesas</a></li>
+            <li><a href="#">Pizzas</a></li>
+            <li><a href="#">Papas fritas</a></li>
+            <li><a href="#">Bebidas</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <section class="buscador">
+            <form action="#" method="GET">
+                <label for="buscar">Buscar productos:</label>
+                <input type="text" id="buscar" name="buscar" placeholder="Ej. Hamburguesa..."> <button
+                    type="submit">Buscar</button>
+            </form>
+        </section>
+
+        <section class="productos">
+            <h2>Productos Destacados</h2>
+            <article> <img src="imgHamburguesaTriple.jpg" alt="Hamburguesa Triple">
+                <h3>Hamburguesa Triple</h3>
+                <p>Hamburguesa triple smash con mucho cheddar.</p>
+                <p>Precio: <strong>$25000.00</strong></p>
+                <button type="button">Ver Detalles</button> <button type="button">Agregar al Carrito</button>
+            </article>
+            <br>
+            <article> <img src="imgPizzaMuzzarella.jpg" alt="Pizza Muzzarella">
+                <h3>Pizza Muzzarella</h3>
+                <p>Salsa de tomate casera y muzzarella abundante.</p>
+                <p>Precio: <strong>$18000.00</strong></p>
+                <button type="button">Ver Detalles</button> <button type="button">Agregar al Carrito</button>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Food Store. Todos los derechos reservados.</p>
+        <p>Contacto: info@foodstore.com</p>
+    </footer>
+</body>
+
+</html>
