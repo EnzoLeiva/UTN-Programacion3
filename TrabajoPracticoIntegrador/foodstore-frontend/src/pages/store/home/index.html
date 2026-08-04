@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Store - Catálogo</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <div id="navbar"></div>
+
+  <div class="flex h-[calc(100vh-64px)]">
+    <!-- Sidebar Categorías -->
+    <aside id="sidebar" class="w-64 bg-white border-r border-gray-200 flex-shrink-0 overflow-y-auto transition-all duration-300">
+      <div class="p-4">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-semibold text-gray-800">Categorías</h2>
+          <button id="toggleSidebar" class="sm:hidden text-gray-500 hover:text-gray-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="mb-4">
+          <input type="text" id="searchInput" placeholder="Buscar productos..."
+            class="input-field text-sm" />
+        </div>
+
+        <ul id="categoriasList" class="space-y-1">
+          <li>
+            <button data-cat-id="all"
+              class="sidebar-link sidebar-link-active w-full text-left cat-btn">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+              Todos los productos
+            </button>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-6">
+      <div class="max-w-6xl mx-auto">
+        <!-- Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="flex items-center gap-3">
+            <button id="mobileSidebarToggle" class="sm:hidden btn-secondary text-sm py-1.5">
+              Categorías
+            </button>
+            <span id="productCount" class="text-sm text-gray-500">Cargando...</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label class="text-sm text-gray-600 font-medium">Ordenar por:</label>
+            <select id="sortSelect" class="input-field text-sm w-auto">
+              <option value="default">Por defecto</option>
+              <option value="name-asc">Nombre A-Z</option>
+              <option value="name-desc">Nombre Z-A</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+              <option value="price-desc">Precio: mayor a menor</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grid de Productos -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <!-- Skeleton -->
+          ${Array(8).fill(0).map(() => `
+            <div class="bg-white rounded-xl border border-gray-100 overflow-hidden animate-pulse">
+              <div class="h-48 bg-gray-200"></div>
+              <div class="p-4 space-y-2">
+                <div class="h-4 bg-gray-200 rounded w-3/4"></div>
+                <div class="h-3 bg-gray-200 rounded w-full"></div>
+                <div class="h-5 bg-gray-200 rounded w-1/3"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16">
+          <div class="text-6xl mb-4">🔍</div>
+          <h3 class="text-xl font-semibold text-gray-700">No se encontraron productos</h3>
+          <p class="text-gray-500 mt-2">Intentá con otra búsqueda o categoría</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./home.ts"></script>
+</body>
+</html>

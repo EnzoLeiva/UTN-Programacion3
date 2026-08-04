@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Store - Mi Carrito</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <div id="navbar"></div>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold text-gray-900 mb-6">Mi Carrito</h1>
+
+    <div id="cartContent">
+      <div class="text-center py-16">
+        <div class="animate-spin w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full mx-auto"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Checkout -->
+  <div id="checkoutModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-xl font-bold text-gray-900">Completar Pedido</h2>
+          <button id="closeModal" class="text-gray-400 hover:text-gray-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <form id="checkoutForm" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Teléfono *</label>
+            <input type="tel" id="telefono" class="input-field" placeholder="Ej: +54 11 1234-5678" required />
+            <p class="text-red-500 text-xs mt-1 hidden" id="telefonoError">El teléfono es requerido</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Método de Pago *</label>
+            <select id="formaPago" class="input-field" required>
+              <option value="">Seleccione un método</option>
+              <option value="TARJETA">Tarjeta</option>
+              <option value="TRANSFERENCIA">Transferencia</option>
+              <option value="EFECTIVO">Efectivo</option>
+            </select>
+            <p class="text-red-500 text-xs mt-1 hidden" id="formaPagoError">Seleccione un método de pago</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Notas adicionales (opcional)</label>
+            <textarea id="notas" class="input-field h-20 resize-none" placeholder="Instrucciones especiales..."></textarea>
+          </div>
+
+          <div class="bg-gray-50 rounded-xl p-4">
+            <div class="flex justify-between text-sm text-gray-600 mb-1">
+              <span>Subtotal</span>
+              <span id="modalSubtotal">$0</span>
+            </div>
+            <div class="flex justify-between text-sm text-gray-600 mb-3">
+              <span>Envío</span>
+              <span>$500</span>
+            </div>
+            <div class="flex justify-between font-bold text-gray-900 text-lg border-t pt-3">
+              <span>Total</span>
+              <span id="modalTotal" class="text-orange-500">$0</span>
+            </div>
+          </div>
+
+          <p class="text-red-500 text-sm text-center hidden" id="checkoutError"></p>
+
+          <button type="submit" id="confirmBtn" class="btn-primary w-full py-3 text-base">
+            Confirmar Pedido
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./cart.ts"></script>
+</body>
+</html>

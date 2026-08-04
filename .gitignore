@@ -416,3 +416,6 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+/5-ToString-Colecciones/nbproject/private/
+/5-ToString-Colecciones/build/
+/6-LombokyDTO/nbproject/private/
